@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content%}
+<div class="d-flex justify-content-between">
+    <div class = 'col-3'>
+        <div class="list-group">
+            {% for category in categories %}
+            <a href="#" class="list-group-item list-group-item-action">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class = 'col-8'>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for announcement in announcements %}
+            <div class="col">
+                <div class="card h-100">
+                    {% if announcement.image %}
+                    <img src="{{ announcement.image.url}}" class="card-img-top" alt="...">
+                    {% endif%}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ announcement.name}}</h5>
+                        <p class="card-text">{{announcement.description}}</p>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-body-secondary">announcement.updated</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor%}
+        </div>
+    </div>
+</div>
+
+{% include 'components/footer.html'%}
+
+{% endblock content%}
+
+
+
