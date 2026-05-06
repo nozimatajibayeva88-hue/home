@@ -198,3 +198,4 @@ def add_bookmark(request: HttpRequest, announcement_id: int):
     return redirect(request.META.get('HTTP_REFERER', 'home'))
 
 
+print('dsfs')
